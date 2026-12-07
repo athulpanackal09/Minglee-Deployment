@@ -27,9 +27,8 @@ public class Post {
 	@ManyToOne
 	private User user;
 	
-	@Lob
 	@Basic(fetch=FetchType.LAZY)
-	@Column(columnDefinition="LONGBLOB")
+	@Column(columnDefinition="bytea")
 	byte[] photo; //For storing photo in mysql use byte to have PNG images
 	
 	public Post() {

@@ -36,9 +36,8 @@ public class User {
 	@OneToMany
 	private List<Post> posts;
 	
-	@Lob
 	@Basic(fetch=FetchType.LAZY)
-	@Column(columnDefinition="LONGBLOB")
+	@Column(columnDefinition="bytea")
 	private byte[] profilePic; //For storing photo in mysql use byte to have PNG images
 	
 	public User() {

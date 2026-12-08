@@ -9,21 +9,7 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-sm bg-white border-bottom px-3">
-  <a class="navbar-brand brand" href="/goHome">Minglee</a>
-  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse" id="mainNav">
-    <ul class="navbar-nav me-auto">
-      <li class="nav-item"><a class="nav-link" href="/goHome">News feed</a></li>
-      <li class="nav-item"><a class="nav-link" href="/openCreatePost">Create post</a></li>
-      <li class="nav-item"><a class="nav-link" href="/goProfile">My profile</a></li>
-    </ul>
-    <span class="navbar-text me-3">Hi, <span th:text="${session.username}"></span></span>
-    <a class="btn btn-outline-secondary btn-sm" href="/logout">Log out</a>
-  </div>
-</nav>
+<div th:replace="~{fragments :: navbar}"></div>
 
 <div class="feed px-2">
   <h4 class="mb-3">News Feed</h4>
@@ -33,7 +19,7 @@
 
       <!-- Author -->
       <div class="d-flex align-items-center mb-3" th:if="${post.user != null}">
-        <a th:href="@{/userProfile(username=${post.user.username})}" th:if="${post.user.photoBase64}">
+        <a th:href="@{/userProfile(username=${post.user.username})}" th:if="${not #strings.isEmpty(post.user.photoBase64)}">
           <img class="avatar me-2"
                th:src="'data:image/jpeg;base64,' + ${post.user.photoBase64}"
                alt="User Photo" />
@@ -42,7 +28,7 @@
       </div>
 
       <!-- Post photo -->
-      <img class="post-img mb-3" th:if="${post.photoBase64}"
+      <img class="post-img mb-3" th:if="${not #strings.isEmpty(post.photoBase64)}"
            th:src="'data:image/jpeg;base64,' + ${post.photoBase64}"
            alt="Post Photo" />
 

@@ -4,3 +4,4 @@ body { background-color: #f4f6fb; }
 .feed { max-width: 640px; margin: 1.5rem auto; }
 .post-img { max-width: 100%; border-radius: .5rem; }
 .avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.avatar-lg { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: #dee2e6; flex-shrink: 0; }

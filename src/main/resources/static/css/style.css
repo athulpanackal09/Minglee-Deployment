@@ -1,0 +1,6 @@
+body { background-color: #f4f6fb; }
+.brand { font-weight: 700; color: #4f46e5; }
+.auth-card { max-width: 420px; margin: 8vh auto; }
+.feed { max-width: 640px; margin: 1.5rem auto; }
+.post-img { max-width: 100%; border-radius: .5rem; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
